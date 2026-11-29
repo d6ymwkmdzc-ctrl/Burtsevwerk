@@ -518,7 +518,9 @@ class Hero {
     if (this.gl) {
       var g = this.gl, V = this.U; g.viewport(0, 0, cw, ch);
       g.uniform2f(V.S, s[0], s[1]); g.uniform1f(V.C, this.pcx);
-      g.uniform2f(V.O, this.ang * amp1 * Math.max(s[0], .5), -Math.abs(this.ang) * .004);
+      // big screens: picture is upscaled, strong parallax shows pixel steps on leaf edges
+      var up = cw / ((img.naturalWidth || img.width) * s[0]), att = up > 1.4 ? Math.max(.35, 1.4 / up) : 1;
+      g.uniform2f(V.O, this.ang * amp1 * att * Math.max(s[0], .5), -Math.abs(this.ang) * .004 * att);
       g.uniform1f(V.M, 0);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
     } else {
