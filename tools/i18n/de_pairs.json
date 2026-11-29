@@ -390,5 +390,17 @@
 "98": [
 "E-mail",
 "E-Mail"
+],
+"99": [
+"Online rezervácie a automatizácia",
+"Online-Terminbuchung und Automatisierung"
+],
+"100": [
+"Zákazník si sám vyberie voľný termín a dostane potvrdenie e-mailom. Pripomienka pred termínom, prepojenie s Google Kalendárom a AI asistent, ktorý odpovie na otázky aj večer.",
+"Kund:innen wählen selbst einen freien Termin und erhalten eine Bestätigung per E-Mail. Erinnerung vor dem Termin, Anbindung an Google Kalender und ein KI-Assistent, der Fragen auch abends beantwortet."
+],
+"101": [
+"Online rezervácia termínov, potvrdenie e-mailom, pripomienky, prepojenie s Google Kalendárom. Cena dohodou.",
+"Online-Terminbuchung, Bestätigung per E-Mail, Erinnerungen, Anbindung an Google Kalender. Preis auf Anfrage."
 ]
 }

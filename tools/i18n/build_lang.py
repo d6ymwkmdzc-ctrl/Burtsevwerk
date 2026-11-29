@@ -144,7 +144,7 @@ for a, b in CFG['extra']:
     else: miss.append('EXTRA:' + a[:70])
 
 # ---- visible texts, longest first ----
-pairs = sorted((P[i] for i in range(3, 99)), key=lambda p: -len(p[0]))
+pairs = sorted((P[i] for i in P if i >= 3), key=lambda p: -len(p[0]))
 for src, dst in pairs:
     if src == dst: continue
     if src in s: s = s.replace(src, dst)
