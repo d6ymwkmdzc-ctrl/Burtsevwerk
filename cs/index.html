@@ -521,7 +521,7 @@ class Hero {
       }
       return;
     }
-    var want1 = Math.sin(p * Math.PI * 2), idle = .12 * Math.sin(ts / 2400); // idle sway: 12 %, 15 s cycle
+    var want1 = 0 /* scroll no longer turns the tree: constant motion only */, idle = .12 * Math.sin(ts / 2400); // idle sway: 12 %, 15 s cycle
     this.ang += (want1 - this.ang) * Math.min(1, dt * 3);
     var amp1 = .032, s = fit(img, amp1);
     if (this.gl) {
