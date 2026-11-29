@@ -512,7 +512,7 @@ class Hero {
       }
       return;
     }
-    var want1 = Math.sin(p * Math.PI * 2) + .12 * Math.sin(ts / 2400);
+    var want1 = Math.sin(p * Math.PI * 2) + .28 * Math.sin(ts / 1592); // idle sway: 28 %, 10 s cycle
     this.ang += (want1 - this.ang) * Math.min(1, dt * 3);
     var amp1 = .032, s = fit(img, amp1);
     if (this.gl) {
