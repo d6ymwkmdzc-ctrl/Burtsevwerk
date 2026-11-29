@@ -512,7 +512,7 @@ class Hero {
       }
       return;
     }
-    var want1 = Math.sin(p * Math.PI * 2) + .28 * Math.sin(ts / 1592); // idle sway: 28 %, 10 s cycle
+    var want1 = Math.sin(p * Math.PI * 2), idle = .28 * Math.sin(ts / 1592); // idle sway: 28 %, 10 s cycle
     this.ang += (want1 - this.ang) * Math.min(1, dt * 3);
     var amp1 = .032, s = fit(img, amp1);
     if (this.gl) {
@@ -520,7 +520,8 @@ class Hero {
       g.uniform2f(V.S, s[0], s[1]); g.uniform1f(V.C, this.pcx);
       // big screens: picture is upscaled, strong parallax shows pixel steps on leaf edges
       var up = cw / ((img.naturalWidth || img.width) * s[0]), att = up > 1.4 ? Math.max(.35, 1.4 / up) : 1;
-      g.uniform2f(V.O, this.ang * amp1 * att * Math.max(s[0], .5), -Math.abs(this.ang) * .004 * att);
+      var a1 = this.ang * att + idle; // slow idle sway is not softened: steps show only on fast scroll
+      g.uniform2f(V.O, a1 * amp1 * Math.max(s[0], .5), -Math.abs(a1) * .004);
       g.uniform1f(V.M, 0);
       g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
     } else {
