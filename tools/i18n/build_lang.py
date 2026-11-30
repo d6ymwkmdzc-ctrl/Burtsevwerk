@@ -98,6 +98,49 @@ CFG = {
     ],
     footer='Slowakische Version',
  ),
+ 'en': dict(
+    pairs=os.path.join(HERE, 'en_pairs.json'), html_lang='en', hreflang='en', fix={},
+    title='Web Design in Slovakia from 290 € | BurtsevWerk',
+    ogdesc='Custom websites without templates, SEO included, free AI website check. Based in Banská Bystrica, working online across Slovakia.',
+    area='["Slovakia"]', langs='["en", "sk", "cs", "de", "ru", "uk"]',
+    ld=[('"Tvorba webových stránok na mieru, AI riešenia a správa webu pre firmy a živnostníkov."', '"Custom websites, AI solutions and website care for companies and small business owners."'),
+        ('"name": "Cenník"', '"name": "Prices"'), ('"Webová stránka na mieru"', '"Custom website"'),
+        ('"Firemný web s katalógom"', '"Business website with a catalogue"'),
+        ('"Sprevádzanie a správa webu"', '"Website care"'), ('"unitText": "mesiac"', '"unitText": "month"'),
+        ('"Reklama na sociálnych sieťach (Instagram, Facebook — Meta Ads)"', '"Social media ads (Instagram, Facebook — Meta Ads)"'),
+        ('"Nastavenie kampaní, cielenie na región a meranie dopytov. Cena dohodou."', '"Campaign setup, regional targeting and enquiry tracking. Price on request."'),
+        ('"AI analýza webu"', '"AI website check"')],
+    extra=[
+      ('placeholder="www.vasafirma.sk"', 'placeholder="www.yourcompany.com"'),
+      ('aria-label="Let ponad oblaky k obrovskému stromu na skale a okolo neho"', 'aria-label="Flight above the clouds to a giant tree on a rock"'),
+      ('alt="Ukážka webu pre ambulanciu na počítači a v mobile: AI asistent, cvičenia, knihy autora"', 'alt="Example website for a private clinic on computer and phone: AI assistant, exercises, the author\'s books"'),
+      ('aria-label="Jazyk"', 'aria-label="Language"'),
+      ('aria-label="Otvoriť menu"', 'aria-label="Open menu"'), ('aria-label="Zavrieť menu"', 'aria-label="Close menu"'),
+      ('aria-label="Hlavné menu"', 'aria-label="Main menu"'), ('aria-label="Kontaktujte nás"', 'aria-label="Contact us"'),
+      ("o?'Zavrieť':'Kontaktujte nás'", "o?'Close':'Contact us'"),
+      ('Nastala chyba. Skúste to znova.', 'Something went wrong. Please try again.'),
+      ('Server neodpovedá. Skúste to o chvíľu.', 'The server is not responding. Please try again in a moment.'),
+      ('Spojenie so serverom zlyhalo. Skúste to o chvíľu.', 'Could not connect to the server. Please try again in a moment.'),
+      ('Načítavam web…', 'Loading the website…'), ('Meriam rýchlosť na mobile…', 'Measuring mobile speed…'),
+      ('Kontrolujem Google a AI vyhľadávanie…', 'Checking Google and AI search…'),
+      ('AI pripravuje odporúčania…', 'AI is preparing tips…'),
+      ('Server sa prebúdza, ešte chvíľu strpenie…', 'The server is waking up, one moment please…'),
+      ("'Rýchlosť na mobile: '", "'Mobile speed: '"), ("'Načítanie: '", "'Load time: '"),
+      ("'Bez HTTPS ✕'", "'No HTTPS ✕'"),
+      ("'Mobilná verzia ✓':'Mobilná verzia ✕'", "'Mobile version ✓':'Mobile version ✕'"),
+      ('"3 rady na začiatok"', '"3 tips to start with"'), ("'Chcem to vylepšiť →'", "'I want to improve it →'"),
+      ('Výsledok pripravila AI z verejne dostupných údajov webu. Je orientačný.', 'This result was prepared by AI from publicly available data of the website. It is a guide only.'),
+      ('Zadajte e-mail alebo telefón, aby sme vám mohli odpovedať.', 'Please enter an email or phone number so we can reply.'),
+      ('Ďakujeme! Správa prišla, ozveme sa čo najskôr.', 'Thank you! Your message has arrived, we will reply as soon as possible.'),
+      ("' Alebo napíšte priamo na '", "' Or write directly to '"),
+      ('aria-label="Ukážka 3D showroomu: prechádzka výstavným stánkom so strojmi, cenami a AI asistentom"', 'aria-label="3D showroom example: a walk through a trade fair stand with machines, prices and an AI assistant"'),
+      ('Web vám dnes urobí aj školák. <span style="color: var(--acc)">My nerobíme web — robíme vašu myšlienku.</span>', 'Today, even a schoolkid can build you a website. <span style="color: var(--acc)">We don\'t build websites — we build your idea.</span>'),
+      ('● Digitálne riešenia bez hraníc <span class="blink">_</span>', '● Digital solutions without borders <span class="blink">_</span>'),
+      ('<span>Weby, ktoré vystúpia z radu</span>', '<span>Websites that stand out</span>'),
+      ('letter-spacing: 0">/ mesiac</span>', 'letter-spacing: 0">/ month</span>'),
+    ],
+    footer='Slovak version',
+ ),
 }[LANG]
 
 P = {int(k): v for k, v in json.load(open(CFG['pairs'])).items()}
@@ -160,10 +203,10 @@ rep("post('/api/analyze',{url:url,hp:", f"post('/api/analyze',{{lang:'{LANG}',ur
 
 # language pills: mark current
 def pills(cur):
-    items = [('sk', '/', 'sk', 'SK'), ('cs', '/cs/', 'cs', 'CZ'), ('de', '/de/', 'de-AT', 'DE')]
+    items = [('sk', '/', 'sk', 'SK'), ('cs', '/cs/', 'cs', 'CZ'), ('de', '/de/', 'de-AT', 'DE'), ('en', '/en/', 'en', 'EN')]
     return '\n'.join(f'<a class="pill on" href="{h}" hreflang="{hl}" aria-current="page">{t}</a>' if k == cur
                      else f'<a class="pill" href="{h}" hreflang="{hl}" lang="{k}">{t}</a>' for k, h, hl, t in items)
-s, n = re.subn(r'<a class="pill on" href="/" hreflang="sk" aria-current="page">SK</a>\n<a class="pill" href="/cs/"[^\n]*\n<a class="pill" href="/de/"[^\n]*', pills(LANG), s)
+s, n = re.subn(r'<a class="pill on" href="/" hreflang="sk" aria-current="page">SK</a>\n<a class="pill" href="/cs/"[^\n]*\n<a class="pill" href="/de/"[^\n]*\n<a class="pill" href="/en/"[^\n]*', pills(LANG), s)
 assert n == 1, 'pills'
 
 # footer: Slovak city list -> link to Slovak version
