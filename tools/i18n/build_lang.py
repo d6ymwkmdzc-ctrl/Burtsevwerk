@@ -127,7 +127,7 @@ rep('Weby na mieru bez šablón, SEO v cene a AI analýza webu zadarmo. Banská 
 
 # ---- assets live at root ----
 for f in ['tree.webp', 'tree_v.webp', 'depth.png', 'depth_v.png', 'showroom-3d.mp4', 'showroom-3d.webp',
-          'ukazka-ambulancia.webp', 'ukazka-ambulancia-sm.webp']:
+          'ukazka-ambulancia.webp', 'ukazka-ambulancia-sm.webp', 'matronyan-demo.mp4', 'matronyan-demo.webp']:
     s = re.sub(r'(["\'(\s,])' + re.escape(f), lambda m: m.group(1) + '/' + f, s)
 s = s.replace('//tree', '/tree').replace('www.burtsevwerk.eu//', 'www.burtsevwerk.eu/')
 

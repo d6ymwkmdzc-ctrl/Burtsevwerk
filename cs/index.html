@@ -251,6 +251,7 @@ MENU
 <p class="hud" style="margin: 0; font-size: 14px; color: var(--acc)">Případ</p>
 <h2 class="hud" style="margin: 0; font-size: clamp(30px, 3.4vw, 44px); text-transform: none; letter-spacing: 0">Výrobce strojů: zpátky na vrchol</h2>
 <p style="margin: 0; color: #B9C2B7; line-height: 1.6; font-size: 17px">Konkurenti s modernějšími weby brali firmě zákazníky. Postavili jsme B2B web s katalogem strojů a AI konzultantem.</p>
+<div style="display: flex; justify-content: center"><video class="sr-video" src="/matronyan-demo.mp4" poster="/matronyan-demo.webp" muted loop playsinline preload="none" width="540" height="960" aria-label="Ukázka B2B webu výrobce strojů: AI asistent vybírá stroj podle dotazu zákazníka, katalog a jazykové verze" style="display: block; width: min(100%, 340px); height: auto; aspect-ratio: 9/16; border-radius: 18px; border: 1px solid rgba(238,241,234,.18)"></video></div>
 </div>
 </section>
 
@@ -626,7 +627,7 @@ document.querySelectorAll('form[data-form]').forEach(function(f){
 });
 })();
 </script>
-<script>(function(){var v=document.querySelector('.sr-video');if(!v)return;if(!('IntersectionObserver' in window)){v.preload='metadata';return;}new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);})();</script>
+<script>(function(){var vs=document.querySelectorAll('.sr-video');if(!vs.length)return;if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.preload='metadata'});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.35});vs.forEach(function(v){io.observe(v)});})();</script>
 <!-- plávajúci kontakt -->
 <style>
 .bwfab{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:'Chakra Petch',system-ui,sans-serif}
