@@ -597,7 +597,7 @@ if(aiForm&&aiOut){aiForm.addEventListener('submit',function(e){
     var hv=el('div');hv.append(el('div','hud',d.url.replace(/^https?:\/\//,'').replace(/\/$/,'')));hv.lastChild.style.cssText='font-size:13px;color:#FFB547;margin-bottom:6px;word-break:break-all';
     hv.append(el('p','form-note',d.verdict));head.append(sc,hv);aiOut.append(head);
     var m=d.metrics||{},mt=el('div','ai-metrics');
-    if(m.speedMobile!=null)mt.append(el('span',null,'Mobile speed: '+m.speedMobile+'/100'));
+    if(m.speedMobile!=null)mt.append(el('span',null,'Mobile speed: '+m.speedMobile+'/'+'100'));
     if(m.lcpSec!=null)mt.append(el('span',null,'Load time: '+String(m.lcpSec).replace('.',',')+' s'));
     mt.append(el('span',null,m.https?'HTTPS ✓':'No HTTPS ✕'));mt.append(el('span',null,m.mobileReady?'Mobile version ✓':'Mobile version ✕'));
     aiOut.append(mt);
@@ -605,7 +605,7 @@ if(aiForm&&aiOut){aiForm.addEventListener('submit',function(e){
     aiOut.append(el('p','hud',"3 tips to start with"));aiOut.lastChild.style.cssText='margin:0;font-size:13px;color:#FFB547';
     var ol=el('ol','ai-tips');(d.tips||[]).forEach(function(t){ol.append(el('li',null,t));});aiOut.append(ol);
     var cta=el('a','hud btn','I want to improve it →');cta.href='#kontakt';cta.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;background:#FFB547;color:#171A16;text-decoration:none;font:700 15px Chakra Petch,sans-serif;letter-spacing:.1em;border-radius:12px;align-self:flex-start';
-    cta.addEventListener('click',function(){var u=document.getElementById('f-url'),t=document.getElementById('f-type'),ms=document.getElementById('f-msg');if(u)u.value=d.url;if(t)t.value='Redizajn webu';if(ms&&!ms.value)ms.value='AI check: '+d.score+'/100. Chcem vedieť, čo s tým urobiť.';});
+    cta.addEventListener('click',function(){var u=document.getElementById('f-url'),t=document.getElementById('f-type'),ms=document.getElementById('f-msg');if(u)u.value=d.url;if(t)t.value='Redizajn webu';if(ms&&!ms.value)ms.value='AI check: '+d.score+'/'+'100. I want to know what to do about it.';});
     aiOut.append(cta);
     aiOut.append(el('p',null,'This result was prepared by AI from publicly available data of the website. It is a guide only.'));aiOut.lastChild.style.cssText='margin:0;font-size:12px;color:#A9B3A8';
   }).catch(function(err){
